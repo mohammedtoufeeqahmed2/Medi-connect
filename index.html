@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediConnect | Doctor Availability & Teleconsultation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar container">
+      <div class="logo">
+        <div class="logo-icon">+</div>
+        <span>MediConnect</span>
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#booking">Book</a></li>
+        <li><a href="#teleconsultation">Teleconsult</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+
+    <section class="hero container" id="home">
+      <div class="hero-text">
+        <span class="badge">Hackathon Ready Healthcare Platform</span>
+        <h1>Doctor Availability & <span>Teleconsultation</span> Made Simple</h1>
+        <p>
+          A modern healthcare platform where patients can search doctors, view live availability,
+          book appointments, and join secure teleconsultation sessions with ease.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#booking" class="btn primary">Book Appointment</a>
+          <a href="#teleconsultation" class="btn secondary">Join Consultation</a>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>120+</strong><span>Doctors</span></div>
+          <div><strong>24/7</strong><span>Support</span></div>
+          <div><strong>98%</strong><span>Satisfaction</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card glass">
+        <h3>Live Hospital Status</h3>
+        <div class="status-item">
+          <span>Doctors Online</span>
+          <strong id="onlineDoctors">18</strong>
+        </div>
+        <div class="status-item">
+          <span>Appointments Today</span>
+          <strong>64</strong>
+        </div>
+        <div class="status-item">
+          <span>Emergency Slots</span>
+          <strong class="danger">5 Available</strong>
+        </div>
+        <button class="btn primary full">Check Availability</button>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="features section container" id="features">
+      <div class="section-title">
+        <span>Platform Highlights</span>
+        <h2>Everything Needed for a Smart Healthcare Project</h2>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🩺</div>
+          <h3>Doctor Availability</h3>
+          <p>See which doctors are available now, busy, or available for teleconsultation.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Appointment Booking</h3>
+          <p>Patients can select date, time slot, department, and preferred doctor in seconds.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">💻</div>
+          <h3>Teleconsultation</h3>
+          <p>Join video or online consultation securely using a meeting ID and patient name.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Instant Notifications</h3>
+          <p>Receive booking confirmation, doctor status updates, and session reminders.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">🧾</div>
+          <h3>Patient Records</h3>
+          <p>Store symptoms, appointment history, and prescription notes in a neat dashboard.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Admin Insights</h3>
+          <p>Monitor appointments, online consultations, and doctor usage analytics.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="doctors section" id="doctors">
+      <div class="container">
+        <div class="section-title">
+          <span>Our Specialists</span>
+          <h2>Available Doctors</h2>
+        </div>
+
+        <div class="filter-bar glass">
+          <input type="text" id="searchDoctor" placeholder="Search doctor or specialty..." />
+          <select id="specialtyFilter">
+            <option value="all">All Departments</option>
+            <option value="Cardiologist">Cardiologist</option>
+            <option value="Dermatologist">Dermatologist</option>
+            <option value="Neurologist">Neurologist</option>
+            <option value="Pediatrician">Pediatrician</option>
+            <option value="Orthopedic">Orthopedic</option>
+          </select>
+        </div>
+
+        <div class="doctor-grid" id="doctorGrid"></div>
+      </div>
+    </section>
+
+    <section class="booking section container" id="booking">
+      <div class="section-title">
+        <span>Quick Booking</span>
+        <h2>Book an Appointment</h2>
+      </div>
+
+      <div class="form-layout">
+        <form class="glass form-card" id="appointmentForm">
+          <div class="input-group">
+            <label>Patient Name</label>
+            <input type="text" id="patientName" placeholder="Enter your full name" required />
+          </div>
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" id="patientEmail" placeholder="Enter your email" required />
+          </div>
+          <div class="input-group">
+            <label>Select Doctor</label>
+            <select id="doctorSelect" required></select>
+          </div>
+          <div class="input-group">
+            <label>Date</label>
+            <input type="date" id="appointmentDate" required />
+          </div>
+          <div class="input-group">
+            <label>Time Slot</label>
+            <select id="timeSlot" required>
+              <option value="">Choose Slot</option>
+              <option>09:00 AM</option>
+              <option>10:30 AM</option>
+              <option>12:00 PM</option>
+              <option>02:00 PM</option>
+              <option>04:00 PM</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Symptoms / Notes</label>
+            <textarea id="symptoms" rows="4" placeholder="Briefly describe the issue"></textarea>
+          </div>
+          <button type="submit" class="btn primary full">Confirm Appointment</button>
+        </form>
+
+        <div class="glass booking-info">
+          <h3>Why this project stands out</h3>
+          <ul>
+            <li>Modern responsive UI for desktop and mobile</li>
+            <li>Doctor cards with live availability badges</li>
+            <li>Search and filter functionality</li>
+            <li>Appointment booking with validation</li>
+            <li>Teleconsultation join panel</li>
+            <li>Saved appointments using local storage</li>
+          </ul>
+
+          <div class="mini-card">
+            <h4>Today’s Live Metric</h4>
+            <p><strong id="liveBookings">12</strong> bookings completed successfully.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="teleconsultation section" id="teleconsultation">
+      <div class="container tele-layout">
+        <div class="section-title left">
+          <span>Virtual Care</span>
+          <h2>Join Teleconsultation</h2>
+          <p class="tele-text">
+            Patients can enter their consultation room details and instantly simulate joining
+            an online session with their doctor.
+          </p>
+
+          <form class="glass form-card tele-form" id="teleForm">
+            <div class="input-group">
+              <label>Patient Name</label>
+              <input type="text" id="teleName" placeholder="Enter patient name" required />
+            </div>
+            <div class="input-group">
+              <label>Meeting ID</label>
+              <input type="text" id="meetingId" placeholder="Example: MEDI-2045" required />
+            </div>
+            <button type="submit" class="btn primary">Join Session</button>
+          </form>
+        </div>
+
+        <div class="tele-screen glass">
+          <div class="screen-top">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="screen-body" id="sessionStatus">
+            <div class="video-icon">🎥</div>
+            <h3>Consultation Room Ready</h3>
+            <p>Enter details and join your secure online appointment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dashboard-preview section container">
+      <div class="section-title">
+        <span>Project Dashboard</span>
+        <h2>Recent Bookings</h2>
+      </div>
+
+      <div class="glass table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date</th>
+              <th>Slot</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bookingTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <h3>MediConnect</h3>
+        <p>Smart healthcare appointment and teleconsultation platform for modern clinics and hospitals.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: support@mediconnect.com</p>
+        <p>Phone: +91 98765 43210</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <p>Doctor Booking</p>
+        <p>Video Consultation</p>
+        <p>Patient Dashboard</p>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 MediConnect. Built for hackathon presentation.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
